@@ -109,6 +109,10 @@ lesson `l-20261020` (fields `summary`, `strengths`, `struggles`, each also with 
   examples (我家有五口人, 她是谁的女儿？), its notes on 几 + measure word, 了 for a change (李老师今年五十岁了) and
   多大了, and 老师's typed notes (你今年多大了？, 个 and 口, 你的学校有几个学生？, 在 in/on/at). Her example age
   (28) is replaced with 二十. "Pick the right answer" pairs each question with its answer.
+- Unit 6 (class of 2026-11-30, "Lesson 5 practice: 几口人 · 多大了 · 两个"; not recorded in Wispr Flow): 3 words,
+  1 phrase, 12 sentences and 1 grammar tip in 4 steps, from the handout 11.30.pdf: the textbook Lesson 5 exercises
+  (answer about yourself, describe pictures, the workbook's picture and question-and-answer pages) and 老师's typed
+  note 他们有两个儿子. Ages are the book's (七岁, 二十一岁, 三十八岁); her other note's age is left out.
 - The old Claude-artifact version (https://claude.ai/artifact/XW1ccyfvBHyjUZc6MypL3S) is retired. Its data has
   been copied over.
 

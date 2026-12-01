@@ -6234,5 +6234,729 @@
    }
   ],
   "type": "sentence"
+ },
+ {
+  "id": "i-20261130-01",
+  "english": "seven",
+  "hanzi": "七",
+  "lessonId": "l-20261130",
+  "notes": "七十 = 70, 十七 = 17.",
+  "order": 1,
+  "pinyin": "qī",
+  "step": 1,
+  "syl": [
+   "qi1"
+  ],
+  "type": "word"
+ },
+ {
+  "id": "i-20261130-02",
+  "english": "eight",
+  "hanzi": "八",
+  "lessonId": "l-20261130",
+  "notes": "三十八 = 38: three tens and eight.",
+  "order": 2,
+  "pinyin": "bā",
+  "step": 1,
+  "syl": [
+   "ba1"
+  ],
+  "type": "word"
+ },
+ {
+  "id": "i-20261130-03",
+  "english": "seventy",
+  "hanzi": "七十",
+  "lessonId": "l-20261130",
+  "notes": "七 (seven) × 十 (ten). 十七 is 17.",
+  "order": 3,
+  "pinyin": "qīshí",
+  "step": 1,
+  "syl": [
+   "qi1",
+   "shi2"
+  ],
+  "type": "word"
+ },
+ {
+  "id": "i-20261130-04",
+  "english": "Teacher Zhang",
+  "hanzi": "张老师",
+  "lessonId": "l-20261130",
+  "notes": "The family name goes before 老师: 张老师, 李老师.",
+  "order": 4,
+  "pinyin": "Zhāng lǎoshī",
+  "step": 1,
+  "syl": [
+   "zhang1",
+   "lao3",
+   "shi1"
+  ],
+  "type": "phrase"
+ },
+ {
+  "id": "i-20261130-05",
+  "english": "He turned 70 this year.",
+  "hanzi": "他今年七十岁了。",
+  "lessonId": "l-20261130",
+  "order": 5,
+  "pinyin": "Tā jīnnián qīshí suì le.",
+  "step": 1,
+  "syl": [
+   "ta1",
+   "jin1",
+   "nian2",
+   "qi1",
+   "shi2",
+   "sui4",
+   "le5"
+  ],
+  "tokens": [
+   {
+    "h": "他",
+    "p": "tā"
+   },
+   {
+    "h": "今年",
+    "p": "jīnnián"
+   },
+   {
+    "h": "七十",
+    "p": "qīshí"
+   },
+   {
+    "h": "岁",
+    "p": "suì"
+   },
+   {
+    "h": "了",
+    "p": "le"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-06",
+  "english": "How many people are in your family?",
+  "fill": [
+   {
+    "blank": "几",
+    "choices": [
+     "几",
+     "吗",
+     "谁"
+    ]
+   }
+  ],
+  "hanzi": "你家有几口人？",
+  "lessonId": "l-20261130",
+  "notes": "The textbook’s way: 你家, without 的.",
+  "order": 6,
+  "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+  "step": 2,
+  "syl": [
+   "ni3",
+   "jia1",
+   "you3",
+   "ji3",
+   "kou3",
+   "ren2"
+  ],
+  "tokens": [
+   {
+    "h": "你",
+    "p": "nǐ"
+   },
+   {
+    "h": "家",
+    "p": "jiā"
+   },
+   {
+    "h": "有",
+    "p": "yǒu"
+   },
+   {
+    "h": "几",
+    "p": "jǐ"
+   },
+   {
+    "h": "口",
+    "p": "kǒu"
+   },
+   {
+    "h": "人",
+    "p": "rén"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-07",
+  "english": "There are four people in my family.",
+  "fill": [
+   {
+    "blank": "口",
+    "choices": [
+     "口",
+     "国",
+     "岁"
+    ]
+   }
+  ],
+  "hanzi": "我家有四口人。",
+  "lessonId": "l-20261130",
+  "order": 7,
+  "pinyin": "Wǒ jiā yǒu sì kǒu rén.",
+  "reply": {
+   "to": "你家有几口人？",
+   "choices": [
+    "我家有四口人。",
+    "她今年七岁了。",
+    "他是中国人。"
+   ]
+  },
+  "step": 2,
+  "syl": [
+   "wo3",
+   "jia1",
+   "you3",
+   "si4",
+   "kou3",
+   "ren2"
+  ],
+  "tokens": [
+   {
+    "h": "我",
+    "p": "wǒ"
+   },
+   {
+    "h": "家",
+    "p": "jiā"
+   },
+   {
+    "h": "有",
+    "p": "yǒu"
+   },
+   {
+    "h": "四",
+    "p": "sì"
+   },
+   {
+    "h": "口",
+    "p": "kǒu"
+   },
+   {
+    "h": "人",
+    "p": "rén"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-08",
+  "english": "How old is your Chinese teacher this year?",
+  "hanzi": "你的汉语老师今年多大了？",
+  "lessonId": "l-20261130",
+  "order": 8,
+  "pinyin": "Nǐ de Hànyǔ lǎoshī jīnnián duō dà le?",
+  "step": 2,
+  "syl": [
+   "ni3",
+   "de5",
+   "han4",
+   "yu3",
+   "lao3",
+   "shi1",
+   "jin1",
+   "nian2",
+   "duo1",
+   "da4",
+   "le5"
+  ],
+  "tokens": [
+   {
+    "h": "你",
+    "p": "nǐ"
+   },
+   {
+    "h": "的",
+    "p": "de"
+   },
+   {
+    "h": "汉语老师",
+    "p": "Hànyǔ lǎoshī"
+   },
+   {
+    "h": "今年",
+    "p": "jīnnián"
+   },
+   {
+    "h": "多大",
+    "p": "duō dà"
+   },
+   {
+    "h": "了",
+    "p": "le"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-09",
+  "english": "He turned six this year.",
+  "hanzi": "他今年六岁了。",
+  "lessonId": "l-20261130",
+  "order": 9,
+  "pinyin": "Tā jīnnián liù suì le.",
+  "step": 2,
+  "syl": [
+   "ta1",
+   "jin1",
+   "nian2",
+   "liu4",
+   "sui4",
+   "le5"
+  ],
+  "tokens": [
+   {
+    "h": "他",
+    "p": "tā"
+   },
+   {
+    "h": "今年",
+    "p": "jīnnián"
+   },
+   {
+    "h": "六",
+    "p": "liù"
+   },
+   {
+    "h": "岁",
+    "p": "suì"
+   },
+   {
+    "h": "了",
+    "p": "le"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-10",
+  "english": "How old is Teacher Li’s daughter now?",
+  "fill": [
+   {
+    "blank": "岁",
+    "choices": [
+     "岁",
+     "口",
+     "个"
+    ]
+   }
+  ],
+  "hanzi": "李老师的女儿几岁了？",
+  "lessonId": "l-20261130",
+  "order": 10,
+  "pinyin": "Lǐ lǎoshī de nǚ'ér jǐ suì le?",
+  "step": 3,
+  "syl": [
+   "li3",
+   "lao3",
+   "shi1",
+   "de5",
+   "nü3",
+   "er2",
+   "ji3",
+   "sui4",
+   "le5"
+  ],
+  "tokens": [
+   {
+    "h": "李老师",
+    "p": "Lǐ lǎoshī"
+   },
+   {
+    "h": "的",
+    "p": "de"
+   },
+   {
+    "h": "女儿",
+    "p": "nǚ'ér"
+   },
+   {
+    "h": "几",
+    "p": "jǐ"
+   },
+   {
+    "h": "岁",
+    "p": "suì"
+   },
+   {
+    "h": "了",
+    "p": "le"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-11",
+  "english": "She turned seven this year.",
+  "hanzi": "她今年七岁了。",
+  "lessonId": "l-20261130",
+  "order": 11,
+  "pinyin": "Tā jīnnián qī suì le.",
+  "reply": {
+   "to": "李老师的女儿几岁了？",
+   "choices": [
+    "她今年七岁了。",
+    "我家有四口人。",
+    "他是中国人。"
+   ]
+  },
+  "step": 3,
+  "syl": [
+   "ta1",
+   "jin1",
+   "nian2",
+   "qi1",
+   "sui4",
+   "le5"
+  ],
+  "tokens": [
+   {
+    "h": "她",
+    "p": "tā"
+   },
+   {
+    "h": "今年",
+    "p": "jīnnián"
+   },
+   {
+    "h": "七",
+    "p": "qī"
+   },
+   {
+    "h": "岁",
+    "p": "suì"
+   },
+   {
+    "h": "了",
+    "p": "le"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-12",
+  "english": "What country is your Chinese teacher from?",
+  "fill": [
+   {
+    "blank": "哪",
+    "choices": [
+     "哪",
+     "几",
+     "谁"
+    ]
+   }
+  ],
+  "hanzi": "你的汉语老师是哪国人？",
+  "lessonId": "l-20261130",
+  "order": 12,
+  "pinyin": "Nǐ de Hànyǔ lǎoshī shì nǎ guó rén?",
+  "step": 3,
+  "syl": [
+   "ni3",
+   "de5",
+   "han4",
+   "yu3",
+   "lao3",
+   "shi1",
+   "shi4",
+   "na3",
+   "guo2",
+   "ren2"
+  ],
+  "tokens": [
+   {
+    "h": "你",
+    "p": "nǐ"
+   },
+   {
+    "h": "的",
+    "p": "de"
+   },
+   {
+    "h": "汉语老师",
+    "p": "Hànyǔ lǎoshī"
+   },
+   {
+    "h": "是",
+    "p": "shì"
+   },
+   {
+    "h": "哪",
+    "p": "nǎ"
+   },
+   {
+    "h": "国",
+    "p": "guó"
+   },
+   {
+    "h": "人",
+    "p": "rén"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-13",
+  "english": "He’s Chinese.",
+  "hanzi": "他是中国人。",
+  "lessonId": "l-20261130",
+  "order": 13,
+  "pinyin": "Tā shì Zhōngguó rén.",
+  "reply": {
+   "to": "你的汉语老师是哪国人？",
+   "choices": [
+    "他是中国人。",
+    "她今年七岁了。",
+    "我家有四口人。"
+   ]
+  },
+  "step": 3,
+  "syl": [
+   "ta1",
+   "shi4",
+   "zhong1",
+   "guo2",
+   "ren2"
+  ],
+  "tokens": [
+   {
+    "h": "他",
+    "p": "tā"
+   },
+   {
+    "h": "是",
+    "p": "shì"
+   },
+   {
+    "h": "中国人",
+    "p": "Zhōngguó rén"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-14",
+  "english": "No, he’s a student. He’s 21 this year.",
+  "hanzi": "不是，他是学生，他今年二十一岁。",
+  "lessonId": "l-20261130",
+  "order": 16,
+  "pinyin": "Bú shì, tā shì xuésheng, tā jīnnián èrshíyī suì.",
+  "reply": {
+   "to": "他是老师吗？",
+   "choices": [
+    "不是，他是学生，他今年二十一岁。",
+    "我今年三十八岁了。",
+    "我家有四口人。"
+   ]
+  },
+  "step": 4,
+  "syl": [
+   "bu2",
+   "shi4",
+   "ta1",
+   "shi4",
+   "xue2",
+   "sheng5",
+   "ta1",
+   "jin1",
+   "nian2",
+   "er4",
+   "shi2",
+   "yi1",
+   "sui4"
+  ],
+  "tokens": [
+   {
+    "h": "不是",
+    "p": "bú shì"
+   },
+   {
+    "h": "他",
+    "p": "tā"
+   },
+   {
+    "h": "是",
+    "p": "shì"
+   },
+   {
+    "h": "学生",
+    "p": "xuésheng"
+   },
+   {
+    "h": "他",
+    "p": "tā"
+   },
+   {
+    "h": "今年",
+    "p": "jīnnián"
+   },
+   {
+    "h": "二十一",
+    "p": "èrshíyī"
+   },
+   {
+    "h": "岁",
+    "p": "suì"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-15",
+  "english": "I turned 38 this year.",
+  "hanzi": "我今年三十八岁了。",
+  "lessonId": "l-20261130",
+  "order": 15,
+  "pinyin": "Wǒ jīnnián sānshíbā suì le.",
+  "reply": {
+   "to": "你今年多大了？",
+   "choices": [
+    "我今年三十八岁了。",
+    "他是中国人。",
+    "我家有四口人。"
+   ]
+  },
+  "step": 4,
+  "syl": [
+   "wo3",
+   "jin1",
+   "nian2",
+   "san1",
+   "shi2",
+   "ba1",
+   "sui4",
+   "le5"
+  ],
+  "tokens": [
+   {
+    "h": "我",
+    "p": "wǒ"
+   },
+   {
+    "h": "今年",
+    "p": "jīnnián"
+   },
+   {
+    "h": "三十八",
+    "p": "sānshíbā"
+   },
+   {
+    "h": "岁",
+    "p": "suì"
+   },
+   {
+    "h": "了",
+    "p": "le"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-16",
+  "english": "This is Teacher Zhang’s daughter.",
+  "hanzi": "这是张老师的女儿。",
+  "lessonId": "l-20261130",
+  "order": 14,
+  "pinyin": "Zhè shì Zhāng lǎoshī de nǚ'ér.",
+  "step": 4,
+  "syl": [
+   "zhe4",
+   "shi4",
+   "zhang1",
+   "lao3",
+   "shi1",
+   "de5",
+   "nü3",
+   "er2"
+  ],
+  "tokens": [
+   {
+    "h": "这",
+    "p": "zhè"
+   },
+   {
+    "h": "是",
+    "p": "shì"
+   },
+   {
+    "h": "张老师",
+    "p": "Zhāng lǎoshī"
+   },
+   {
+    "h": "的",
+    "p": "de"
+   },
+   {
+    "h": "女儿",
+    "p": "nǚ'ér"
+   }
+  ],
+  "type": "sentence"
+ },
+ {
+  "id": "i-20261130-17",
+  "english": "They have two sons.",
+  "explain": "Two before a measure word is 两: 两个儿子, 两个人. Say 二 only when counting or inside a number (二十).",
+  "fill": [
+   {
+    "blank": "两",
+    "choices": [
+     "两",
+     "二",
+     "口"
+    ]
+   }
+  ],
+  "hanzi": "他们有两个儿子。",
+  "lessonId": "l-20261130",
+  "order": 17,
+  "pattern": "有 + 两 + 个 + noun",
+  "pinyin": "Tāmen yǒu liǎng gè érzi.",
+  "step": 4,
+  "syl": [
+   "ta1",
+   "men5",
+   "you3",
+   "liang3",
+   "ge4",
+   "er2",
+   "zi5"
+  ],
+  "tokens": [
+   {
+    "h": "他们",
+    "p": "tāmen"
+   },
+   {
+    "h": "有",
+    "p": "yǒu"
+   },
+   {
+    "h": "两",
+    "p": "liǎng"
+   },
+   {
+    "h": "个",
+    "p": "gè"
+   },
+   {
+    "h": "儿子",
+    "p": "érzi"
+   }
+  ],
+  "type": "grammar"
  }
 ]
