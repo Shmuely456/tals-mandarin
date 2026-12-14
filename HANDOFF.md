@@ -113,6 +113,16 @@ lesson `l-20261020` (fields `summary`, `strengths`, `struggles`, each also with 
   1 phrase, 12 sentences and 1 grammar tip in 4 steps, from the handout 11.30.pdf: the textbook Lesson 5 exercises
   (answer about yourself, describe pictures, the workbook's picture and question-and-answer pages) and 老师's typed
   note 他们有两个儿子. Ages are the book's (七岁, 二十一岁, 三十八岁); her other note's age is left out.
+- **Paste a word list (Words page, for 老师 in class):** she pastes a list, one word or sentence per line, with or
+  without pinyin and English (numbering, bullets and 家、有、口 on one line are fine). The app fills in what's missing:
+  the app's own word first, then `dict/cedict.txt` (CC-CEDICT, CC BY-SA 4.0, trimmed by `tools/build_dict.py`: words
+  up to 4 characters, the common reading of each, a short English), with 不/一 written in their changed tones. She
+  checks and corrects a preview, words already in the app are left out, and the rest are saved to the server's
+  `items` as a new lesson circle at the end of the chosen unit (`step` = the unit's last + 1, `batch`, `addedBy`,
+  `createdAt`; sentences also get `tokens`). Learn then shows a "Practice now" card for the newest list (for a week,
+  until Tal has practiced it). These words use the phone's voice until they get a clip: at the next import, read
+  them (`/rest/v1/docs?collection=eq.items`), check them like any new word and fix a row with a PATCH if needed,
+  then `gen_audio.py <models> --server` records them too.
 - The old Claude-artifact version (https://claude.ai/artifact/XW1ccyfvBHyjUZc6MypL3S) is retired. Its data has
   been copied over.
 

@@ -285,6 +285,22 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border
 .tools .field{max-width:280px;background:var(--card)}
 .add-word{margin-bottom:16px}
 .add-word summary{cursor:pointer;font-weight:700;color:var(--cobalt)}
+#pw-text{width:100%;min-height:110px;resize:vertical;font:500 17px/1.6 var(--font-zh)}
+.pw-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.pw-bar label{display:flex;gap:8px;align-items:center;font-weight:650}
+.pw-rows{display:grid;gap:6px;margin:6px 0 12px}
+.pw-row{display:grid;grid-template-columns:24px minmax(56px,auto) 1fr 1.3fr;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--card);border:1.5px solid var(--line)}
+.pw-row .field{min-width:0;padding:7px 9px;font-size:14px}
+.pw-row small{grid-column:2 / -1;color:var(--ink-3);font-size:12px}
+.pw-row.bad{border-color:var(--bad)}.pw-row.bad small{color:var(--bad)}
+.pw-row.off{opacity:.55}
+.pw-row.short{grid-template-columns:24px auto 1fr}.pw-row.short small{grid-column:auto}
+.new-words{margin-bottom:12px}
+.pw-head{background:none;border:0;padding:0 8px;font-size:12px;font-weight:700;color:var(--ink-3)}
+.pw-h{font:600 20px var(--font-zh)}
+.pw-msg{margin-top:10px;color:var(--good)}
+.new-words .nw-list{font:500 22px/1.6 var(--font-zh);margin:4px 0 12px}
+@media (max-width:520px){.pw-head{display:none}.pw-row{grid-template-columns:24px 1fr}.pw-row .field{grid-column:2}.pw-row.short{grid-template-columns:24px auto 1fr}}
 .aw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:12px}
 .aw-grid label{display:grid;gap:4px;font-size:13px;font-weight:650;color:var(--ink-2)}
 
@@ -664,6 +680,7 @@ function toneIcon(t){
 }
 
 const S = {
+  paste: {open: false, text: '', lessonId: '', rows: null, busy: false, msg: ''},
   tab: null, lang: null, period: 'last', wordFilter: 'all', wordQuery: '',
   isOwner: false, canWrite: null, readOnly: false, dbState: 'connecting',
   lessons: [], items: [], itemById: {}, progress: {}, sessions: [], homework: [], messages: [], profile: {},
@@ -1205,7 +1222,7 @@ function viewLearn(){
     '<button type="button" class="btn" data-act="start" data-mode="mistakes"' + (st.weak ? '' : ' disabled') + '>' + ICON.target.replace('<svg ', '<svg width="20" height="20" ') + T('Your mistakes', '错题练习') + '<small>' + st.weak + '</small></button>' +
     '<button type="button" class="btn" data-act="start" data-mode="due"' + (st.practiced ? '' : ' disabled') + '>' + ICON.bolt.replace('<svg ', '<svg width="20" height="20" ') + T('Review words', '复习单词') + '<small>' + T(st.due + ' due', st.due + '个待复习') + '</small></button></div>' +
     (S.isOwner ? '' : '<p class="muted" style="font-size:13px;margin-top:10px">' + T('Preview only: practice here isn’t saved to ' + firstName() + '’s progress.', '预览模式：在这里练习不会计入' + firstName() + '的进度。') + '</p>') + '</section>';
-  return readOnlyNotice() + '<div class="cols learn"><div class="stack-v"><div>' + tutorNotesPanel() + stats + units + '</div></div><div class="stack-v">' + goal + practice + homeworkPanel('student') + questionsPanel('student') + '</div></div>';
+  return readOnlyNotice() + '<div class="cols learn"><div class="stack-v"><div>' + tutorNotesPanel() + newWordsCard() + stats + units + '</div></div><div class="stack-v">' + goal + practice + homeworkPanel('student') + questionsPanel('student') + '</div></div>';
 }
 
 function tutorNotesPanel(){
@@ -1306,16 +1323,226 @@ function viewWords(){
   const list = all.filter(tests[S.wordFilter] || tests.all).filter(i => !q || [i.hanzi, i.pinyin, i.english, letters(i.pinyin)].some(v => String(v || '').toLowerCase().includes(q)));
   const writable = S.isOwner || canWriteShared();
   const opts = S.lessons.slice().reverse().map(l => '<option value="' + esc(l.id) + '">' + unitTag(l) + ' · ' + esc(Lz(l, 'title') || '') + '</option>').join('');
-  const addForm = writable && S.lessons.length ? '<details class="add-word panel"><summary>' + T('Add a word', '添加生词') + '</summary><form id="aw-form"><div class="aw-grid">' +
-    '<label for="aw-h">' + T('Characters', '汉字') + '<input class="field" id="aw-h" required autocomplete="off" placeholder="谢谢" lang="zh-CN"></label>' +
-    '<label for="aw-p">' + T('Pinyin', '拼音') + '<input class="field" id="aw-p" required autocomplete="off" placeholder="xie4 xie5 / xiè xie"></label>' +
-    '<label for="aw-e">' + T('English', '英文意思') + '<input class="field" id="aw-e" required autocomplete="off" placeholder="thank you"></label>' +
-    '<label for="aw-l">' + T('Unit', '课') + '<select class="field" id="aw-l">' + opts + '</select></label></div>' +
-    '<p class="hint" style="margin:8px 0 10px">' + T('Separate syllables with spaces or tone numbers so tone drills work.', '拼音音节之间请用空格或声调数字隔开。') + '</p><button class="btn primary small" type="submit">' + T('Add word', '添加') + '</button></form></details>' : '';
+  const addForm = pasteForm(writable, opts);
   return '<div class="page-h"><div><h1>' + T('Words', '词汇') + '</h1><p>' + T(all.length + ' words and sentences from your classes.', '课上学过的' + all.length + '个词和句子。') + '</p></div></div>' + addForm +
     '<div class="tools"><div class="chips" role="group" aria-label="' + T('Filter', '筛选') + '">' + labels.map(([v, t]) => '<button type="button" class="chip" data-act="wfilter" data-v="' + v + '" aria-pressed="' + (S.wordFilter === v) + '">' + t + ' <span>' + all.filter(tests[v]).length + '</span></button>').join('') + '</div>' +
     '<label class="sr" for="w-q">' + T('Search words', '搜索') + '</label><input class="field" id="w-q" type="search" placeholder="' + T('Search 字, pinyin or English', '搜索汉字、拼音或英文') + '" autocomplete="off" value="' + esc(S.wordQuery) + '"></div>' +
     '<section class="panel">' + (list.length ? '<ul class="wlist">' + list.map(wordRow).join('') + '</ul>' : '<p class="empty-line">' + T('Nothing matches.', '没有找到。') + '</p>') + '</section>';
+}
+
+/* ---------- paste a word list (for 老师 in class) ----------
+   She pastes a list, one word or sentence per line, with or without pinyin and English. Missing pinyin and English
+   come from CC-CEDICT (dict/cedict.txt, loaded the first time), the app's own words win, and she checks a preview.
+   The words become a new lesson circle at the end of the chosen unit, and Learn shows a "Practice now" card. */
+let DICT = null;
+async function loadDict(){
+  if(DICT) return DICT;
+  const res = await fetch('dict/cedict.txt');
+  if(!res.ok) throw new Error('dictionary ' + res.status);
+  const map = new Map(), syls = new Set();
+  for(const line of (await res.text()).split('\n')){
+    if(!line || line[0] === '#') continue;
+    const [w, py, en, name] = line.split('\t');
+    const syl = (py || '').match(/[a-zv]+[1-5]/g) || [];
+    if(syl.length !== Array.from(w).length) continue;
+    for(const s of syl) syls.add(s.slice(0, -1));
+    map.set(w, {syl: syl.map(s => s.replace(/v/g, 'ü')), en: en || '', name: !!name});
+  }
+  DICT = {map, syls};
+  return DICT;
+}
+// The app's own reading of a word (it follows 老师 and the textbook) before the dictionary's.
+function knownWord(w){
+  const it = S.items.find(i => i.hanzi === w && Array.isArray(i.syl) && i.syl.length === hanCount(w));
+  if(it) return {syl: it.syl.slice(), en: it.english || '', app: true};
+  return DICT && DICT.map.get(w) || null;
+}
+// Longest dictionary words first: 我有很多朋友 → 我 · 有 · 很多 · 朋友.
+function segment(text){
+  const cs = Array.from(text), out = [];
+  for(let i = 0; i < cs.length;){
+    if(!isHan(cs[i])){ out.push({h: cs[i], punct: true}); i++; continue; }
+    let n = Math.min(4, cs.length - i), hit = null;
+    for(; n > 0; n--){ const w = cs.slice(i, i + n); if(w.every(isHan) && (hit = knownWord(w.join('')))) break; }
+    if(!hit){ out.push({h: cs[i], syl: null}); i++; continue; }
+    out.push({h: cs.slice(i, i + n).join(''), syl: hit.syl, en: hit.en, app: hit.app});
+    i += n;
+  }
+  return out;
+}
+// The app writes 不 and 一 with their changed tones (不是 bú shì, 一个 yí gè, 一百 yìbǎi), but not inside numbers (十一).
+function toneChanges(chars, syl){
+  const digits = '零一二三四五六七八九十第';
+  return syl.map((s, k) => {
+    const next = syl[k + 1];
+    if(!next) return s;
+    const t = sylTone(next);
+    if(chars[k] === '不' && sylTone(s) === 4 && t === 4) return sylBase(s) + '2';
+    if(chars[k] === '一' && sylTone(s) === 1 && !digits.includes(chars[k - 1] || '_') && !digits.includes(chars[k + 1]) && t !== 5) return sylBase(s) + (t === 4 ? '2' : '4');
+    return s;
+  });
+}
+// Pinyin as she types it: jīnnián, jin1 nian2, nǚ'ér → numbered syllables (null if it isn't pinyin).
+function splitPinyin(text){
+  const out = [];
+  for(const word of String(text).toLowerCase().split(/[\s'’\-]+/).filter(Boolean)){
+    for(const part of word.match(/[^1-5]+[1-5]?/g) || []){
+      let base = '', digit = 0;
+      const tone = [];
+      for(const ch of part.normalize('NFD')){
+        if(ch in COMBINING) tone[base.length - 1] = COMBINING[ch];
+        else if(ch === '̈'){ if(base.endsWith('u')) base = base.slice(0, -1) + 'v'; }
+        else if(/[1-5]/.test(ch)) digit = +ch;
+        else if(/[a-z]/.test(ch)) base += ch;
+        else return null;
+      }
+      const segs = splitBase(base);
+      if(!segs || !segs.length) return null;
+      let pos = 0;
+      segs.forEach((sg, k) => {
+        const t = tone.slice(pos, pos + sg.length).find(Boolean) || (k === segs.length - 1 && digit) || 5;
+        out.push(sg.replace(/v/g, 'ü') + t);
+        pos += sg.length;
+      });
+    }
+  }
+  return out;
+}
+function splitBase(b){
+  if(!b) return [];
+  for(let n = Math.min(6, b.length); n > 0; n--){
+    if(DICT.syls.has(b.slice(0, n))){ const rest = splitBase(b.slice(n)); if(rest) return [b.slice(0, n)].concat(rest); }
+  }
+  return null;
+}
+const hasToneMark = s => /[1-5]|[̄́̌̀]/.test(String(s).normalize('NFD'));
+// One row per line; "家、有、口" on its own line is three words. Numbering and bullets are ignored.
+function parseList(text){
+  const rows = [];
+  for(let line of String(text).split(/\r?\n/)){
+    line = line.replace(/^\s*(\d+\s*[.)、．:：]|[-*•·])\s*/, '').trim();
+    const m = line.match(/\p{Script=Han}(?:[\p{Script=Han}　-〿＀-￯…— ]*[\p{Script=Han}　-〿＀-￯…—])?/u);
+    if(!m) continue;
+    const h = m[0].trim(), rest = (line.slice(0, m.index) + ' ' + line.slice(m.index + m[0].length)).trim();
+    if(!/[a-z]/i.test(rest) && !/[。？！?!]/.test(h)){
+      const parts = h.split(/[、，,；;\s]+/).filter(Boolean);
+      if(parts.length > 1){ for(const p of parts) rows.push({h: p, given: ''}); continue; }
+    }
+    rows.push({h: h.replace(/[、，,；;\s]+$/, ''), given: rest});
+  }
+  return rows;
+}
+const PUNCT_PY = {'，': ',', '。': '.', '？': '?', '！': '!', '、': ',', '：': ':', '；': ';'};
+function pinyinText(segs, syl){
+  let k = 0, out = '';
+  for(const sg of segs){
+    if(sg.punct){ out += PUNCT_PY[sg.h] || ''; continue; }
+    const n = hanCount(sg.h), part = syl.slice(k, k + n).map((s, j) => (j && /^[aeo]/.test(sylBase(s)) ? '\'' : '') + markSyl(s)).join('');
+    k += n;
+    out += (out && !/[\s]$/.test(out) ? ' ' : '') + part;
+  }
+  return out.replace(/^./, c => segs.length > 1 && /[。？！?!]/.test(segs[segs.length - 1].h) ? c.toUpperCase() : c);
+}
+function resolveRow(r){
+  const chars = Array.from(r.h).filter(isHan), n = chars.length;
+  const toks = r.given.split(/\s+/).filter(Boolean);
+  let mine = [], used = 0;
+  for(const t of toks){
+    const c = t.replace(/^[(\[（【]+|[)\]）】,，;；:：.。]+$/g, '');
+    if(!hasToneMark(c)) break;
+    const s = splitPinyin(c);
+    if(!s) break;
+    mine = mine.concat(s); used++;
+    if(mine.length >= n) break;
+  }
+  if(mine.length !== n){ mine = null; used = 0; }
+  const english = toks.slice(used).join(' ').replace(/^[\s:：=\-–—|,，()（）]+|[\s:：=\-–—|,，()（）]+$/g, '').trim();
+  const segs = segment(r.h), words = segs.filter(s => !s.punct);
+  const auto = words.every(s => s.syl) ? toneChanges(chars, words.flatMap(s => s.syl)) : null;
+  const syl = mine || auto;
+  const app = S.items.find(i => i.hanzi === r.h);
+  const en = english || (app && app.english) || (words.length === 1 && words[0].en) || '';
+  const sentence = /[。？！?!，,]/.test(r.h) || n >= 6;
+  return {h: r.h, n, segs, sentence, py: syl ? pinyinText(segs, syl) : '', en, exists: !!app, auto: !mine, on: !app};
+}
+function rowStatus(r){
+  const syl = r.py ? splitPinyin(r.py.replace(/[,.?!:;]/g, ' ')) : null;
+  return {syl: syl && syl.length === r.n ? syl : null, ok: !!(syl && syl.length === r.n && r.en.trim())};
+}
+async function pastePreview(){
+  const st = S.paste;
+  st.text = ($('#pw-text') || {}).value || st.text;
+  st.lessonId = ($('#pw-l') || {}).value || st.lessonId;
+  if(!st.text.trim()) return;
+  st.busy = true; st.msg = ''; render();
+  try { await loadDict(); }
+  catch(e){ st.busy = false; st.msg = T('Couldn’t load the dictionary. Check the connection and try again.', '词典加载失败，请检查网络后重试。'); render(); return; }
+  for(const id of [...dirty]) if(/^pw-[pe]-/.test(id)) dirty.delete(id);
+  const seen = new Set();
+  st.rows = parseList(st.text).filter(r => !seen.has(r.h) && seen.add(r.h)).map(resolveRow);
+  st.busy = false;
+  if(!st.rows.length) st.msg = T('No Chinese found in the list.', '没有找到汉字。');
+  render();
+}
+async function pasteSave(){
+  const st = S.paste, lessonId = st.lessonId || (S.lessons[S.lessons.length - 1] || {}).id;
+  const ready = (st.rows || []).filter(r => r.on && rowStatus(r).ok);
+  if(!ready.length || !lessonId) return;
+  const step = Math.max(0, ...S.items.filter(i => i.lessonId === lessonId).map(i => i.step || 0)) + 1;
+  const batch = 'b' + Date.now().toString(36), now = nowISO(), base = 1e12 + Date.now() % 1e9;
+  const docs = ready.map((r, k) => {
+    const syl = rowStatus(r).syl;
+    const doc = {lessonId, step, batch, type: r.sentence ? 'sentence' : hanCount(r.h) > 3 ? 'phrase' : 'word', hanzi: r.h, pinyin: r.py, syl, english: r.en.trim(), order: base + k, createdAt: now, addedBy: role()};
+    if(r.sentence){
+      let j = 0;
+      doc.tokens = r.segs.filter(s => !s.punct).map(s => { const n = hanCount(s.h), t = {h: s.h, p: syl.slice(j, j + n).map(markSyl).join('')}; j += n; return t; });
+    }
+    return doc;
+  });
+  const l = S.lessons.find(x => x.id === lessonId);
+  if(await save(async () => { for(const d of docs) await db.collection('items').add(d); }, T('Added ' + docs.length + ' words', '已添加' + docs.length + '个词'))){
+    st.rows = null; st.text = ''; dirty.delete('pw-text');
+    st.msg = T(docs.length + ' words are now a new lesson in ' + (l ? unitTag(l) : 'the unit') + '. On the Learn page, tap “Practice now”.',
+      '已添加' + docs.length + '个词，作为' + (l ? unitTag(l) : '') + '的新小节。' + firstName() + '在“学习”页点“现在练习”就能马上练习（约20秒内同步）。');
+    render();
+  }
+}
+function pasteForm(writable, opts){
+  if(!writable || !S.lessons.length) return '';
+  const st = S.paste;
+  const rows = st.rows ? '<div class="pw-rows" role="table" aria-label="' + T('Words to add', '要添加的词') + '"><div class="pw-row pw-head" role="row"><span></span><span>' + T('Characters', '汉字') + '</span><span>' + T('Pinyin', '拼音') + '</span><span>' + T('English', '英文') + '</span></div>' +
+    st.rows.map((r, k) => {
+      const s = rowStatus(r);
+      const note = r.exists ? T('Already in the app', '已经有了') : !s.syl ? T('Check the pinyin', '请检查拼音') : !r.en.trim() ? T('Add the English', '请填写英文') : r.auto ? T('From the dictionary: please check', '词典自动填写，请检查') : '';
+      const box = '<input type="checkbox" id="pw-c-' + k + '" data-k="' + k + '"' + (r.on ? ' checked' : '') + ' aria-label="' + T('Add ', '添加 ') + esc(r.h) + '">';
+      // A word that's already in the app stays one short line unless she ticks it.
+      if(r.exists && !r.on) return '<div class="pw-row off short" role="row">' + box + '<span class="pw-h" lang="zh-CN">' + esc(r.h) + '</span><small>' + note + '</small></div>';
+      return '<div class="pw-row' + (s.ok ? '' : ' bad') + (r.on ? '' : ' off') + '" role="row">' + box +
+        '<span class="pw-h" lang="zh-CN">' + esc(r.h) + '</span><input class="field" id="pw-p-' + k + '" data-k="' + k + '" value="' + esc(r.py) + '" autocomplete="off" aria-label="' + T('Pinyin', '拼音') + '">' +
+        '<input class="field" id="pw-e-' + k + '" data-k="' + k + '" value="' + esc(r.en) + '" autocomplete="off" aria-label="' + T('English', '英文') + '">' + (note ? '<small>' + note + '</small>' : '') + '</div>';
+    }).join('') + '</div>' : '';
+  const n = (st.rows || []).filter(r => r.on && rowStatus(r).ok).length;
+  return '<details class="add-word panel" id="pw-details"' + (st.open ? ' open' : '') + '><summary>' + T('Add words: paste a list', '添加生词：粘贴词表') + '</summary>' +
+    '<form id="pw-form"><p class="hint" style="margin:6px 0 8px">' + T('One word or sentence per line. Pinyin and English are optional: the app fills them in, and you can correct them before adding.', '每行一个词或句子。拼音和英文可以不写，App会自动填写，添加前可以修改。') + '</p>' +
+    '<textarea class="field" id="pw-text" rows="5" lang="zh-CN" placeholder="家\n女儿 nǚ\'ér daughter\n多少钱 How much is it?">' + esc(st.text) + '</textarea>' +
+    '<div class="pw-bar"><label for="pw-l">' + T('Unit', '课') + ' <select class="field" id="pw-l">' + opts.replace('value="' + esc(st.lessonId) + '"', 'value="' + esc(st.lessonId) + '" selected') + '</select></label>' +
+    '<button class="btn small" type="submit"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? T('Looking up…', '正在查词典…') : T('Preview', '预览')) + '</button></div></form>' + rows +
+    (st.rows && st.rows.length ? '<button type="button" class="btn primary" data-act="pw-save"' + (n ? '' : ' disabled') + '>' + T('Add ' + n + ' words and make a lesson', '添加' + n + '个词，生成练习') + '</button>' : '') +
+    (st.msg ? '<p class="hint pw-msg" role="status">' + esc(st.msg) + '</p>' : '') + '</details>';
+}
+// Learn: the newest pasted list, with a button to practice it right away.
+function newWordsCard(){
+  const week = Date.now() - 7 * 864e5;
+  const recent = S.items.filter(i => i.batch && i.step && Date.parse(i.createdAt || 0) > week);
+  if(!recent.length) return '';
+  const last = recent.reduce((a, b) => String(a.createdAt) > String(b.createdAt) ? a : b);
+  const its = recent.filter(i => i.batch === last.batch);
+  if(S.isOwner && its.every(i => S.progress[i.id])) return '';
+  const from = last.addedBy === 'tutor' ? T('New words from ' + TEACHER, TEACHER + '刚添加的生词') : T('Words you added', '刚添加的生词');
+  return '<section class="panel new-words" aria-labelledby="h-nw"><div class="panel-h"><h2 id="h-nw">' + from + '</h2><span class="muted">' + its.length + T(' words', '个') + '</span></div>' +
+    '<p class="nw-list" lang="zh-CN">' + its.slice(0, 16).map(i => esc(i.hanzi)).join(' · ') + (its.length > 16 ? ' …' : '') + '</p>' +
+    (S.isOwner ? '<button type="button" class="btn primary" data-act="practice-batch" data-key="' + esc(last.lessonId + ':' + last.step) + '">' + T('Practice now', '现在练习') + '</button>'
+      : '<p class="hint">' + T(firstName() + ' sees a “Practice now” button here.', firstName() + '在这里会看到“现在练习”按钮。') + '</p>') + '</section>';
 }
 
 /* teacher: in Chinese for 老师 by default */
@@ -2153,16 +2380,6 @@ async function addHomework(){
   const order = 100 + S.homework.filter(h => h.lessonId === l.id).length;
   if(!await save(() => db.collection('homework').add({lessonId: l.id, text, order, status: 'todo', createdAt: nowISO(), by: role()}), T('Homework added', '作业已添加'))) el.value = text;
 }
-async function addWord(){
-  const h = $('#aw-h').value.trim(), p = $('#aw-p').value.trim(), e = $('#aw-e').value.trim(), lessonId = $('#aw-l').value;
-  if(!h || !p || !e) return;
-  const parsed = parsePinyin(p, h);
-  const doc = {lessonId, type: hanCount(h) > 3 ? 'phrase' : 'word', hanzi: h, pinyin: parsed.pinyin, english: e, order: 1e12 + Date.now() % 1e9, createdAt: nowISO(), addedBy: role()};
-  if(parsed.syl) doc.syl = parsed.syl;
-  if(await save(() => db.collection('items').add(doc), T('Added ', '已添加 ') + h)){
-    for(const id of ['aw-h', 'aw-p', 'aw-e']){ $('#' + id).value = ''; dirty.delete(id); }
-  }
-}
 async function openNode(key, el){
   const l = S.lessons.find(x => x.id === key.split(':')[0]);
   const nd = l && unitNodes(l).find(n => n.key === key);
@@ -2183,6 +2400,8 @@ document.addEventListener('click', e => {
   if(act === 'tab'){ e.preventDefault(); setTab(el.dataset.tab); return; }
   if(act === 'display'){ const panel = $('#display-panel'); panel.hidden = !panel.hidden; el.setAttribute('aria-expanded', String(!panel.hidden)); updateVoiceNote(); return; }
   if(act === 'say'){ say(el.dataset.text, el.dataset.slow === '1', el); return; }
+  if(act === 'pw-save'){ pasteSave(); return; }
+  if(act === 'practice-batch'){ haptic('tick'); startLesson('node', el.dataset.key); return; }
   if(act === 'node'){ openNode(el.dataset.key, el); return; }
   if(act === 'start'){ startLesson(el.dataset.mode, el.dataset.id); return; }
   if(act === 'period'){ S.period = el.dataset.v; render(); return; }
@@ -2253,9 +2472,15 @@ document.addEventListener('input', e => {
   const t = e.target;
   if(t.id) dirty.add(t.id);
   if(t.id === 'w-q'){ S.wordQuery = t.value; schedule(); }
+  if(t.id === 'pw-text') S.paste.text = t.value;
+  const r = S.paste.rows && t.dataset && S.paste.rows[+t.dataset.k];
+  if(r && /^pw-p-/.test(t.id)){ r.py = t.value; r.auto = false; schedule(); }
+  if(r && /^pw-e-/.test(t.id)){ r.en = t.value; schedule(); }
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if(t.id === 'pw-l') S.paste.lessonId = t.value;
+  if(/^pw-c-/.test(t.id) && S.paste.rows){ S.paste.rows[+t.dataset.k].on = t.checked; render(); }
   if(t.id === 'pref-hz' || t.id === 'pref-py' || t.id === 'pref-snd' || t.id === 'pref-hap'){
     const hz = $('#pref-hz'), py = $('#pref-py');
     if(!hz.checked && !py.checked) (t.id === 'pref-hz' ? py : hz).checked = true;
@@ -2282,10 +2507,11 @@ document.addEventListener('submit', e => {
   if(id === 'q-form') addMessage('question', 'q-text');
   else if(id === 'note-form') addMessage('note', 'note-text');
   else if(id === 'hw-form') addHomework();
-  else if(id === 'aw-form') addWord();
+  else if(id === 'pw-form') pastePreview();
 });
 document.addEventListener('toggle', e => {
   const d = e.target;
+  if(d && d.id === 'pw-details') S.paste.open = d.open;
   if(d && d.matches && d.matches('details[data-lesson]')){
     S.lessonsTouched = true;
     if(d.open) S.openLessons.add(d.dataset.lesson); else S.openLessons.delete(d.dataset.lesson);

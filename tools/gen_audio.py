@@ -4,6 +4,7 @@ Usage (from the repo root):
     python3 tools/gen_audio.py <models folder>          clips for new words and sentences only
     python3 tools/gen_audio.py <models folder> --all    every clip again (new file names; old files are removed)
     python3 tools/gen_audio.py <models folder> --redo 的 李月是汉语老师。    just these clips again
+    python3 tools/gen_audio.py <models folder> --server          also words 老师 pasted into the app in class
 Needs:  pip install onnxruntime sherpa-onnx pypinyin numpy soundfile, and ffmpeg.
 Models (into <models folder>; unpack the .tar.bz2 files):
     https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/matcha-icefall-zh-baker.tar.bz2
@@ -35,7 +36,7 @@ from pypinyin import lazy_pinyin, Style
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = sys.argv[1]
 EVERY = '--all' in sys.argv[2:]
-REDO = sys.argv[sys.argv.index('--redo') + 1:] if '--redo' in sys.argv else []
+REDO = [a for a in sys.argv[sys.argv.index('--redo') + 1:] if a != '--server'] if '--redo' in sys.argv else []
 RATE, TAKES = 22050, 12
 PUNCT = {'，': ',', '、': ',', '；': ',', '。': '.', '？': '?', '！': '!', '：': ':', ',': ',', '.': '.', '?': '?', '!': '!'}
 is_han = lambda c: '一' <= c <= '鿿'
@@ -43,6 +44,12 @@ tone = lambda s: int(s[-1]) if s[-1].isdigit() else 5
 base = lambda s: s.rstrip('012345').replace('ü', 'v')
 
 items = json.load(open(os.path.join(root, 'content', 'items.json'), encoding='utf-8'))
+# --server: also words 老师 pasted into the app in class (the server's `items`); the session's proxy adds the key.
+if '--server' in sys.argv:
+    import urllib.request
+    url = 'https://giuumcebqctbkrccxepn.supabase.co/rest/v1/docs?collection=eq.items&select=id,data,deleted'
+    rows = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'apikey': 'proxy-injected'})))
+    items += [dict(r['data'], id=r['id']) for r in rows if not r.get('deleted') and r.get('data', {}).get('hanzi')]
 amap_path = os.path.join(root, 'content', 'audio.json')
 amap = {} if EVERY or not os.path.exists(amap_path) else json.load(open(amap_path, encoding='utf-8'))
 replaced = [amap.pop(t) for t in REDO if t in amap]
